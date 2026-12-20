@@ -452,40 +452,33 @@ const vague = t => {
 };
 tailleVague(); addEventListener('resize', tailleVague); requestAnimationFrame(vague);
 const guirlandeHeros = () => {
+  // A window-display installation: a few large ornaments on fine gold threads, hung from the top edge.
   const box = $('guirlande-h'); const w = box.clientWidth; if (!w) return;
-  const h = Math.max(44, Math.min(78, w * .062));
-  // two fine gold wires with different sags, scalloped twice
-  const fil = (amp, x) => { const u = x / w; const t = (u <= .5 ? u : u - .5) * 2; return 14 + 4 * t * (1 - t) * amp + (u <= .5 ? t : 1 - t) * h * .12; };
-  const p1 = x => fil(h, x), p2 = x => fil(h * .72, x) + 3;
-  const trace = f => { let d = ''; for (let x = 0; x <= w; x += 4) d += (x ? 'L' : 'M') + x + ' ' + f(x).toFixed(1); return d; };
-  let lum = '';
-  for (const [f, pas, r] of [[p1, 17, 2.3], [p2, 23, 1.7]]) for (let x = 6; x < w; x += pas)
-    lum += `<circle class="lum" cx="${x}" cy="${f(x).toFixed(1)}" r="${r}" style="animation-delay:${(x / w * 2.6 - 2.6).toFixed(2)}s"/>`;
-  const forme = (k, x, y, r) => {
-    switch (k) {
-      case 'goutte': return `<path d="M${x} ${y}C${x + r} ${y + r * 1.2} ${x + r * 1.05} ${y + r * 2.3} ${x} ${y + r * 2.6}C${x - r * 1.05} ${y + r * 2.3} ${x - r} ${y + r * 1.2} ${x} ${y}Z" fill="url(#bo)"/><path d="M${x - r * .45} ${y + r * 1.1}q${r * .1} ${r * .7} ${r * .35} ${r * 1}" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6" stroke-linecap="round"/>`;
-      case 'facette': return `<path d="M${x} ${y}L${x + r} ${y + r * .9}L${x} ${y + r * 2.6}L${x - r} ${y + r * .9}Z" fill="#C2433F"/><path d="M${x} ${y}L${x + r} ${y + r * .9}L${x} ${y + r * 1.25}Z" fill="#E07A70"/><path d="M${x} ${y + r * 1.25}L${x + r} ${y + r * .9}L${x} ${y + r * 2.6}Z" fill="#8E2226"/><path d="M${x - r} ${y + r * .9}L${x} ${y + r * 1.25}L${x} ${y + r * 2.6}Z" fill="#A8312F"/>`;
-      case 'etoile': { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + r + q * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="#E6C77E"/>`; }
-      default: return `<circle cx="${x}" cy="${y + r}" r="${r}" fill="url(#${k})"/><ellipse cx="${x - r * .36}" cy="${y + r * .58}" rx="${r * .28}" ry="${r * .17}" fill="#fff" opacity=".6"/>`;
-    }
-  };
-  const pos = w < 600
-    ? [[.07, 'bg', 12, 10], [.19, 'goutte', 7, 30], [.31, 'facette', 8, 46], [.69, 'bo', 9, 44], [.81, 'etoile', 8, 26], [.93, 'facette', 9, 12]]
-    : [[.04, 'facette', 11, 16], [.13, 'bg', 13, 44], [.22, 'goutte', 9, 62], [.31, 'etoile', 9, 34], [.4, 'bo', 10, 70], [.6, 'facette', 9, 68], [.69, 'bg', 12, 36], [.78, 'goutte', 9, 58], [.87, 'etoile', 9, 42], [.96, 'bg', 12, 18]];
-  let boules = '';
-  pos.forEach(([f, k, r, L], i) => { const x = f * w, y = p1(x);
-    boules += `<g class="bh" data-x="${x.toFixed(0)}" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px;animation-duration:${(3.6 + (i % 3) * .9).toFixed(1)}s;animation-delay:${(-i * .7).toFixed(1)}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + L}" stroke="rgba(230,211,168,.6)" stroke-width=".8"/><circle cx="${x}" cy="${y + L}" r="1.6" fill="#C9A86A"/>${forme(k, x, y + L + 1, r)}</g>`; });
-  const c = w / 2, cy = p1(c);
-  const etoile = `<g class="astre" style="transform-origin:${c}px ${cy + 2}px"><circle cx="${c}" cy="${cy + 2}" r="16" fill="url(#halo-h)"/><path d="M${c} ${cy - 13}Q${c + 2} ${cy} ${c + 15} ${cy + 2}Q${c + 2} ${cy + 4} ${c} ${cy + 17}Q${c - 2} ${cy + 4} ${c - 15} ${cy + 2}Q${c - 2} ${cy} ${c} ${cy - 13}Z" fill="#FFF3CF"/></g>`;
-  box.innerHTML = `<svg width="${w}" height="${h + 110}" viewBox="0 0 ${w} ${h + 110}"><defs><radialGradient id="halo-h"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/></radialGradient></defs><path d="${trace(p2)}" fill="none" stroke="rgba(230,211,168,.35)" stroke-width=".8"/><path d="${trace(p1)}" fill="none" stroke="rgba(230,211,168,.7)" stroke-width="1.1"/>${boules}${lum}${etoile}</svg>`;
+  const mob = w < 600;
+  const pos = mob
+    ? [[.14, 'champ', 21, 22], [.37, 'grenat', 15, 50], [.64, 'emeraude', 17, 22], [.87, 'facette', 16, 50]]
+    : [[.08, 'champ', 27, 16], [.21, 'grenat', 20, 70], [.34, 'facette', 19, 30], [.66, 'emeraude', 23, 58], [.79, 'champ', 18, 26], [.92, 'grenat', 27, 10]];
+  const sphere = (id, x, cy, r) => `<circle cx="${x}" cy="${cy}" r="${r * 1.9}" fill="url(#h-halo)"/><circle cx="${x}" cy="${cy}" r="${r}" fill="url(#h-${id})"/><circle cx="${x}" cy="${cy}" r="${r}" fill="url(#h-rim)"/><ellipse cx="${x - r * .34}" cy="${cy - r * .42}" rx="${r * .3}" ry="${r * .17}" transform="rotate(-35 ${x - r * .34} ${cy - r * .42})" fill="#fff" opacity=".75"/>`;
+  const facette = (x, y, r) => { const cy = y + r * 1.25;
+    return `<circle cx="${x}" cy="${cy}" r="${r * 2}" fill="url(#h-halo)"/><path d="M${x} ${y}L${x + r} ${y + r * .85}L${x} ${y + r * 2.5}L${x - r} ${y + r * .85}Z" fill="#B8975E"/><path d="M${x} ${y}L${x + r} ${y + r * .85}L${x + r * .28} ${y + r * .95}Z" fill="#F6E2B0"/><path d="M${x} ${y}L${x + r * .28} ${y + r * .95}L${x - r * .28} ${y + r * .95}Z" fill="#E6C98E"/><path d="M${x} ${y}L${x - r * .28} ${y + r * .95}L${x - r} ${y + r * .85}Z" fill="#D2B072"/><path d="M${x + r} ${y + r * .85}L${x} ${y + r * 2.5}L${x + r * .28} ${y + r * .95}Z" fill="#8A6D3F"/><path d="M${x - r * .28} ${y + r * .95}L${x + r * .28} ${y + r * .95}L${x} ${y + r * 2.5}Z" fill="#A5844F"/><path d="M${x - r} ${y + r * .85}L${x - r * .28} ${y + r * .95}L${x} ${y + r * 2.5}Z" fill="#C4A267"/>`; };
+  let html = '';
+  pos.forEach(([f, k, r, L], i) => { const x = +(f * w).toFixed(1), y = L + 4;
+    const corps = k === 'facette' ? facette(x, y + 4, r) : `<rect x="${x - r * .22}" y="${y}" width="${r * .44}" height="${r * .32}" rx="1.5" fill="url(#h-cap)"/><path d="M${x - 2} ${y}a2 2.6 0 0 1 4 0" stroke="#C9A86A" stroke-width="1" fill="none"/>` + sphere(k, x, y + r * .3 + r, r);
+    html += `<g class="bh" data-x="${x}" style="transform-origin:${x}px 0px;animation-duration:${(4.2 + (i % 3) * 1.1).toFixed(1)}s;animation-delay:${(-i * .9).toFixed(1)}s"><line x1="${x}" y1="0" x2="${x}" y2="${y + 1}" stroke="url(#h-fil)" stroke-width="1"/>${corps}</g>`; });
+  const g = (id, a, b, c) => `<radialGradient id="h-${id}" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+  box.innerHTML = `<svg width="${w}" height="200" viewBox="0 0 ${w} 200" style="overflow:visible"><defs>${g('champ', '#FFF8E6', '#DCC596', '#7E6236')}${g('grenat', '#F09A92', '#B3302F', '#4A0E10')}${g('emeraude', '#9ED1B2', '#2F6E4B', '#0A2417')}
+    <radialGradient id="h-rim" cx=".5" cy=".5" r=".5"><stop offset=".82" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#FFE9B8" stop-opacity=".35"/></radialGradient>
+    <radialGradient id="h-halo"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".22"/><stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="h-cap" x1="0" x2="1"><stop offset="0" stop-color="#8A6D3F"/><stop offset=".45" stop-color="#F3DFAE"/><stop offset="1" stop-color="#8A6D3F"/></linearGradient>
+    <linearGradient id="h-fil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="#E6D3A8" stop-opacity="0"/><stop offset=".35" stop-color="#E6D3A8" stop-opacity=".7"/><stop offset="1" stop-color="#E6D3A8" stop-opacity=".9"/></linearGradient></defs>${html}</svg>`;
 };
 guirlandeHeros(); addEventListener('resize', guirlandeHeros);
 // Baubles answer the finger: they chime-swing when touched or brushed, and now and then on their own.
-const tinte = g => g.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(16deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0deg)' }], { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', composite: 'add' });
+const tinte = g => g.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0deg)' }], { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', composite: 'add' });
 if (!calme) {
   document.querySelector('.heros').addEventListener('pointermove', e => {
-    const r = $('guirlande-h').getBoundingClientRect(); if (e.clientY - r.top > 170) return;
-    for (const g of $('guirlande-h').querySelectorAll('.bh')) if (Math.abs(+g.dataset.x - (e.clientX - r.left)) < 22 && !g.getAnimations().some(a => a.id === 't')) tinte(g).id = 't';
+    const r = $('guirlande-h').getBoundingClientRect(); if (e.clientY - r.top > 180) return;
+    for (const g of $('guirlande-h').querySelectorAll('.bh')) if (Math.abs(+g.dataset.x - (e.clientX - r.left)) < 30 && !g.getAnimations().some(a => a.id === 't')) tinte(g).id = 't';
   });
   setInterval(() => { const gs = $('guirlande-h').querySelectorAll('.bh'); if (gs.length && document.visibilityState === 'visible') tinte(gs[Math.floor(Math.random() * gs.length)]); }, 2600);
 }
