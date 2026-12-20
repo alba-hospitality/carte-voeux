@@ -72,10 +72,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* Carte (étape 1) */
 #carte{padding-bottom:48px}
-.heros{position:relative;width:100%;min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 0 12vh}
+.heros{position:relative;width:100%;min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(140px,16vw,212px) 0 12vh}
 .pour{font-size:clamp(12px,1.5vw,15px);max-width:92vw;flex-wrap:wrap;justify-content:center;text-align:center;color:var(--champ)}
 .voeux{font-size:clamp(50px,min(12.5vw,11vh),120px);margin-top:clamp(16px,3vh,28px);max-width:13ch}
-.voeux .client{display:block;margin-top:.08em;color:var(--champ);text-shadow:0 0 40px rgba(230,211,168,.25)}
+.voeux .client{display:block;margin-top:.08em;padding:0 .1em .12em;color:var(--champ);background:linear-gradient(100deg,#E6D3A8 0 38%,#FFF7E0 50%,#E6D3A8 62% 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(230,211,168,.28));animation:brille 5.5s ease-in-out 1.6s infinite}
+@keyframes brille{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 .voeux .acc{color:var(--champ)}
 .de-la-part{max-width:32ch;margin:clamp(16px,2.6vh,24px) auto 0;font:italic 500 clamp(20px,3.4vw,26px)/1.35 var(--serif);color:var(--t2)}
 .fil-or{width:min(220px,50vw);height:1px;margin:clamp(22px,4vh,36px) auto 0;background:linear-gradient(90deg,transparent,var(--jade),transparent);transform:scaleX(0);animation:fil 1.6s .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -101,7 +102,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .boule{position:absolute;top:0;transform-origin:50% 0;animation:balance 5s ease-in-out infinite alternate}
 .boule svg{display:block;overflow:visible}
 @keyframes balance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@media (max-width:640px){.boule.b3,.boule.b4{display:none}.boule.b2{left:auto!important;right:4%;top:-78px}}
+.guirlande-h{position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:-1}
+.guirlande-h svg{display:block;overflow:visible}
+.guirlande-h .lum{fill:#FFE6A8;filter:drop-shadow(0 0 4px rgba(255,205,120,.95));animation:scint 2.4s ease-in-out infinite alternate}
+@keyframes scint{from{opacity:.3}to{opacity:1}}
+.guirlande-h .bh{animation:balance 4.5s ease-in-out infinite alternate}
 /* Jeu */
 #jeu{gap:12px;padding-top:14px}
 .largeur{width:min(100%,500px,calc((100svh - 320px) * .9))}
@@ -267,7 +272,7 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
   <span class="pastille">Paris, décembre 2026</span>
  </div>
  <div class="heros">
-  <div class="boules" aria-hidden="true"><span class="boule b1" style="left:7%;animation-delay:0s"><svg width="34" height="108" viewBox="0 0 34 108"><line x1="17" y1="0" x2="17" y2="70" stroke="rgba(230,211,168,.45)" stroke-width="1"/><rect x="13" y="70" width="8" height="6" rx="1.5" fill="#A58755"/><circle cx="17" cy="91" r="15" fill="url(#bg)"/><circle cx="17" cy="91" r="15" fill="none" stroke="rgba(255,255,255,.18)"/><ellipse cx="11.75" cy="85.0" rx="4.2" ry="2.6999999999999997" fill="#fff" opacity=".55" transform="rotate(-35 11.75 85.0)"/></svg></span><span class="boule b2" style="left:86%;animation-delay:-1.6s"><svg width="42" height="166" viewBox="0 0 42 166"><line x1="21" y1="0" x2="21" y2="120" stroke="rgba(230,211,168,.45)" stroke-width="1"/><rect x="17" y="120" width="8" height="6" rx="1.5" fill="#A58755"/><circle cx="21" cy="145" r="19" fill="url(#bo)"/><circle cx="21" cy="145" r="19" fill="none" stroke="rgba(255,255,255,.18)"/><ellipse cx="14.35" cy="137.4" rx="5.32" ry="3.42" fill="#fff" opacity=".55" transform="rotate(-35 14.35 137.4)"/></svg></span><span class="boule b3" style="left:20%;animation-delay:-3s"><svg width="28" height="182" viewBox="0 0 28 182"><line x1="14" y1="0" x2="14" y2="150" stroke="rgba(230,211,168,.45)" stroke-width="1"/><rect x="10" y="150" width="8" height="6" rx="1.5" fill="#A58755"/><circle cx="14" cy="168" r="12" fill="url(#bo)"/><circle cx="14" cy="168" r="12" fill="none" stroke="rgba(255,255,255,.18)"/><ellipse cx="9.8" cy="163.2" rx="3.3600000000000003" ry="2.16" fill="#fff" opacity=".55" transform="rotate(-35 9.8 163.2)"/></svg></span><span class="boule b4" style="left:74%;animation-delay:-2.2s"><svg width="26" height="70" viewBox="0 0 26 70"><line x1="13" y1="0" x2="13" y2="40" stroke="rgba(230,211,168,.45)" stroke-width="1"/><rect x="9" y="40" width="8" height="6" rx="1.5" fill="#A58755"/><circle cx="13" cy="57" r="11" fill="url(#bg)"/><circle cx="13" cy="57" r="11" fill="none" stroke="rgba(255,255,255,.18)"/><ellipse cx="9.15" cy="52.6" rx="3.08" ry="1.98" fill="#fff" opacity=".55" transform="rotate(-35 9.15 52.6)"/></svg></span></div>
+  <div class="guirlande-h" id="guirlande-h" aria-hidden="true"></div>
   <p class="sur leve" style="animation-delay:.15s">Carte de vœux 2026</p>
   <h1 class="titre voeux leve" style="animation-delay:.35s">Belles fêtes de fin d’année,<span class="client acc">Automobile Club de France.</span></h1>
   <p class="de-la-part leve" style="animation-delay:.6s">Et une très bonne année 2027, à vous et à vos équipes. Avec les vœux chaleureux de toute l’équipe&nbsp;ALBA.</p>
@@ -277,9 +282,9 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
  <article class="perle" id="mot">
   <div class="meta"><span class="sur">Un mot pour vous</span><span>Paris, décembre 2026</span></div>
   <p class="salut" style="margin-top:22px">Chère équipe de l’Automobile Club de France,</p>
-  <p class="corps ouvre">Décembre allume ses lumières, et votre maison s’apprête à vivre ses plus belles soirées&nbsp;: les tables dressées, les équipes sur le pont, et ces mille attentions dont vos hôtes se souviendront longtemps.</p>
-  <p class="corps">Avant que la fête ne commence, nous voulions prendre un instant pour vous dire merci. Merci pour votre confiance, et pour cette année partagée à vos côtés.</p>
-  <p class="corps">Que ces fêtes vous offrent, à vous et à vos équipes, de très beaux moments. Bonne année 2027&nbsp;: qu’elle soit à la hauteur de votre accueil.</p>
+  <p class="corps ouvre">Plus que quelques jours avant le réveillon&nbsp;! Les sapins brillent, les tables se dressent, les équipes sont sur le pont&nbsp;: votre maison s’apprête à vivre ses plus belles soirées de l’année.</p>
+  <p class="corps">Alors avant le coup de feu, un mot tout simple&nbsp;: merci. Merci pour votre confiance, et pour cette belle année passée à vos côtés.</p>
+  <p class="corps">Que ces fêtes soient lumineuses, pour vous comme pour vos équipes. Et vivement 2027&nbsp;: nous avons hâte de l’écrire avec vous.</p>
   <div class="sceau"><span>Chaleureusement,</span><svg viewBox="0 0 228 67" role="img" aria-label="ALBA"><use href="#mot-alba"/></svg><i></i></div>
  </article>
  <div class="bonus verre">
@@ -442,12 +447,27 @@ const vague = t => {
   if (!calme) requestAnimationFrame(vague);
 };
 tailleVague(); addEventListener('resize', tailleVague); requestAnimationFrame(vague);
+const guirlandeHeros = () => {
+  const box = $('guirlande-h'); const w = box.clientWidth; if (!w) return;
+  const h = Math.max(50, Math.min(86, w * .07));
+  const pt = x => { const u = x / w * 100; let y; if (u <= 50) { const t = u / 50; y = 2 * t * (1 - t) * 40 + t * t * 8; } else { const t = (u - 50) / 50; y = (1 - t) * (1 - t) * 8 + 2 * t * (1 - t) * 40; } return 18 + y / 44 * h; };
+  let d = ''; for (let x = -10; x <= w + 10; x += 4) d += (x > -10 ? 'L' : 'M') + x + ' ' + pt(Math.max(0, Math.min(w, x))).toFixed(1);
+  let lum = ''; for (let x = 12; x < w; x += 26) lum += `<circle class="lum" cx="${x}" cy="${(pt(x) + (x / 26 % 2 ? 4 : -3)).toFixed(1)}" r="2.4" style="animation-delay:${(-Math.random() * 2.4).toFixed(2)}s"/>`;
+  const pos = w < 600 ? [[.07, 'bg', 14, 12], [.2, 'bo', 11, 28], [.34, 'bg', 9, 40], [.66, 'bo', 9, 40], [.8, 'bg', 11, 28], [.93, 'bo', 14, 12]]
+    : [[.05, 'bg', 14, 22], [.15, 'bo', 11, 48], [.27, 'bg', 13, 34], [.38, 'bo', 9, 54], [.62, 'bg', 9, 52], [.73, 'bo', 13, 36], [.85, 'bg', 11, 46], [.95, 'bo', 14, 20]];
+  let boules = ''; pos.forEach(([f, g, r, L], i) => { const x = f * w, y = pt(x);
+    boules += `<g class="bh" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px;animation-delay:${(-i * .8).toFixed(1)}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + L}" stroke="rgba(230,211,168,.55)" stroke-width="1"/><rect x="${x - r * .33}" y="${y + L - 2}" width="${r * .66}" height="${r * .45}" rx="1.2" fill="#A58755"/><circle cx="${x}" cy="${y + L + r}" r="${r}" fill="url(#${g})"/><ellipse cx="${x - r * .36}" cy="${y + L + r * .58}" rx="${r * .28}" ry="${r * .17}" fill="#fff" opacity=".55"/></g>`; });
+  const c = w / 2, cy = pt(c) + 2;
+  const noeud = `<g transform="translate(${c} ${cy})"><path d="M-2 3L-10 26L-5 23L-1 29ZM2 3L10 26L5 23L1 29Z" fill="#8E2226"/><path d="M0 0C-8-11-24-11-22 0S-8 7 0 0ZM0 0C8-11 24-11 22 0S8 7 0 0Z" fill="#B02E31"/><path d="M0 0C-7-7-17-8-18-2" stroke="#D4605A" stroke-width="1.4" fill="none"/><circle r="4.5" fill="#C8443F"/></g>`;
+  box.innerHTML = `<svg width="${w}" height="${h + 90}" viewBox="0 0 ${w} ${h + 90}"><path d="${d}" fill="none" stroke="#132F20" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2C6544" stroke-width="18" stroke-dasharray="1.4 3.2" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5A9A6E" stroke-width="9" stroke-dasharray="1 5" opacity=".75"/>${boules}${lum}${noeud}</svg>`;
+};
+guirlandeHeros(); addEventListener('resize', guirlandeHeros);
 
 /* ---------- Neige d'or et étincelles ---------- */
 const cv = $('neige'), cx = cv.getContext('2d');
 let W = 0, Ht = 0, flocons = [], eclats = [];
 const teintes = ['#E6D3A8', '#FCFAF7', '#D9C193', '#FFF3CF'];
-const taille = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; Ht = innerHeight; cv.width = W * d; cv.height = Ht * d; cx.setTransform(d, 0, 0, d, 0, 0); flocons = Array.from({ length: Math.min(90, Math.round(W * Ht / 14000)) }, () => ({ x: Math.random() * W, y: Math.random() * Ht, r: .5 + Math.random() * 1.4, v: .15 + Math.random() * .45, p: Math.random() * 6.28 })); };
+const taille = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; Ht = innerHeight; cv.width = W * d; cv.height = Ht * d; cx.setTransform(d, 0, 0, d, 0, 0); flocons = Array.from({ length: Math.min(170, Math.round(W * Ht / 6500)) }, () => ({ x: Math.random() * W, y: Math.random() * Ht, r: .6 + Math.random() * 2, v: .25 + Math.random() * .6, p: Math.random() * 6.28 })); };
 const boucle = t => {
   cx.clearRect(0, 0, W, Ht);
   for (const f of flocons) { f.y += f.v; f.x += Math.sin(t / 1700 + f.p) * .25; if (f.y > Ht + 4) { f.y = -4; f.x = Math.random() * W; } const or = f.p < 1.6; cx.globalAlpha = or ? .35 + .55 * Math.abs(Math.sin(t / 500 + f.p * 3)) : .35; cx.fillStyle = or ? '#E6D3A8' : '#FCFAF7'; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill(); }
