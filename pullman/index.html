@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Belles fêtes · ALBA × Pullman Paris Montparnasse</title>
-<meta name="claude:search" content="Carte de vœux de l'équipe ALBA : « Belles fêtes de fin d'année », un mot de remerciement pour la confiance accordée, puis en bonus un mini-jeu de trente secondes, Ding ! Le Réveillon, où l'on sert les chambres d'un hôtel avant minuit et où l'on défie ses collègues. Style nuit, verre et or, vague de fils lumineux animée.">
+<meta name="claude:search" content="Carte de vœux de l'équipe ALBA : « Belles fêtes de fin d'année », un mot de remerciement pour la confiance accordée, puis en bonus un mini-jeu de trente secondes, Ding ! Le Réveillon, où l'on sert les lieux d'un hôtel avant minuit et où l'on défie ses collègues. Style nuit, verre et or, vague de fils lumineux animée.">
 <!--
 THESIS: d'abord une vraie carte de vœux, posée et chaleureuse ; puis, pour qui le veut, un jeu de trente secondes à partager.
 OWN-WORLD: nuit #0A100D, ivoire perle, champagne et laiton, verre dépoli à filet 1 px, vague de fils animée (présentation WorkForce), Cormorant pour les titres à accent italique, Geist pour les chiffres et les commandes ; Noël en grenat et neige d'or.
@@ -297,7 +297,7 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
   <div>
    <span class="pastille">Bonus</span>
    <h2 class="titre">Envie d’un peu de <span class="acc">fun&nbsp;?</span></h2>
-   <p>Ding&nbsp;! Le Réveillon&nbsp;: trente secondes, vingt chambres qui sonnent, minuit qui approche. Faites votre meilleur score, puis défiez vos collègues.</p>
+   <p>Ding&nbsp;! Le Réveillon&nbsp;: trente secondes, toute la maison qui sonne, minuit qui approche. Faites votre meilleur score, puis défiez vos collègues.</p>
   </div>
   <svg class="mini" viewBox="0 0 200 160" aria-hidden="true"><path d="M32 124 A68 68 0 0 1 168 124 Z" fill="url(#dome)"/><rect x="97" y="40" width="6" height="16" rx="2" fill="#8C7346"/><ellipse cx="100" cy="40" rx="15" ry="5" fill="url(#dome)"/><rect x="22" y="123" width="156" height="7" rx="3.5" fill="#B99A5C"/><rect x="12" y="130" width="176" height="20" rx="10" fill="#141E19" stroke="rgba(230,211,168,.45)"/></svg>
   <button class="btn plein" id="vers-jeu">Jouer à Ding&nbsp;!</button>
@@ -314,7 +314,7 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
   <p class="sur">24 décembre, 21 h 30</p>
   <h2 class="titre ding">Ding<span class="acc">&nbsp;!</span></h2>
   <p class="accroche">Le réveillon affiche complet.</p>
-  <p class="chapo">Vingt chambres, une seule équipe&nbsp;: la vôtre. Servez chaque client qui sonne avant les douze coups de minuit.</p>
+  <p class="chapo">Toute la maison qui sonne, une seule équipe&nbsp;: la vôtre. Servez chaque demande avant les douze coups de minuit.</p>
   <button class="sonnette appel" id="sonnette" aria-label="Frapper la sonnette pour commencer la partie">
    <svg viewBox="0 0 200 160" aria-hidden="true">
     <circle class="onde" cx="100" cy="72" r="60"/><circle class="onde" cx="100" cy="72" r="60"/><circle class="onde" cx="100" cy="72" r="60"/>
@@ -598,7 +598,7 @@ const servir = (i, parXtra = false) => {
   ding(1 + Math.min(p.combo, 20) * .025);
   if (p.combo === 12 || p.combo === 24 || p.combo === 36) { p.xtra = Math.min(3, p.xtra + 1); majXtra(); bandeau('Renfort <em>gagné</em>'); }
   else if (p.combo === 10) bandeau('En <em>feu</em>');
-  else if (p.combo === 20) bandeau('Service de <em>palace</em>');
+  else if (p.combo === 20) bandeau('Service d’<em>exception</em>');
 };
 const manquer = i => {
   const p = partie, c = cases[i]; p.demandes.delete(i);
@@ -632,10 +632,10 @@ const lancerTraineau = () => {
 /* ---------- Minuit : fin de partie ---------- */
 const GRADES = [
   [0, 'Stagiaire du 24 décembre', 'La bûche est encore au four, mais le cœur y est.'],
-  [120, 'Commis de réveillon', 'Les plateaux tremblent un peu. Les clients sourient quand même.'],
+  [120, 'Commis de réveillon', 'Les plateaux tremblent un peu. Vos invités sourient quand même.'],
   [260, 'Chef de rang étoilé', 'Rien ne vous échappe, pas même la dernière flûte.'],
   [420, 'Concierge de légende', 'Une demande, un geste, un sourire. On parle de vous au bar.'],
-  [620, 'Légende du palace', 'Les clients reviendront l’an prochain, et ils demanderont votre nom.']
+  [620, 'Légende de la maison', 'Vos invités reviendront l’an prochain, et ils demanderont votre nom.']
 ];
 const finir = () => {
   const p = partie; p.fini = true;
@@ -651,7 +651,7 @@ const finir = () => {
     $('f-grade').textContent = g[1]; $('f-mot').textContent = g[2];
     $('f-record').textContent = p.score > record && record > 0 ? `Nouveau record (ancien : ${record})` : (record > p.score ? `Record : ${record}` : '');
     $('copie').textContent = ''; $('defi-texte').style.display = 'none';
-    partie.texte = `Ding ! Sur la carte de vœux d'ALBA, j'ai servi ${p.servis} chambres avant minuit le soir du réveillon : ${p.score} points, titre « ${g[1]} ». Vous ferez mieux ? ${LIEN}`;
+    partie.texte = `Ding ! Sur la carte de vœux d'ALBA, j'ai servi ${p.servis} demandes avant minuit le soir du réveillon : ${p.score} points, titre « ${g[1]} ». Vous ferez mieux ? ${LIEN}`;
     pluie();
   }, calme ? 200 : 1500);
 };
