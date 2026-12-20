@@ -281,6 +281,7 @@ body:has(#jeu.actif) .musique{display:none}
 <canvas id="vague" aria-hidden="true"></canvas>
 <canvas id="neige" aria-hidden="true"></canvas>
 <button class="musique" id="musique" aria-pressed="false" aria-label="Musique de Noël"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="musique-txt">Musique</b></button>
+<audio id="air" src="../noel.wav" loop preload="auto"></audio>
 <div class="bandeau" id="bandeau" aria-live="assertive"></div>
 
 <!-- Étape 1 : la carte -->
@@ -682,36 +683,20 @@ $('vers-jeu').addEventListener('click', () => { audio(); montrer('accueil'); });
 const versLettre = () => { montrer('carte'); pluie(); };
 $('vers-lettre-1').addEventListener('click', versLettre);
 $('vers-lettre-2').addEventListener('click', versLettre);
-$('son').addEventListener('click', () => { sonOn = !sonOn; $('son').textContent = sonOn ? 'Son activé' : 'Son coupé'; $('son').setAttribute('aria-pressed', sonOn); if (mx) mx.gain.setTargetAtTime(sonOn ? .85 : 0, ac.currentTime, .05); });
-/* ---------- Music box: « Vive le vent » (Jingle Bells, J. Pierpont, 1857, public domain), synthesised live ---------- */
-const NOTE = { C5: 72, D5: 74, E5: 76, F5: 77, G5: 79 };
-const REFRAIN = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', .5], ['E5', 4], ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5]];
-const MELODIE = [...REFRAIN, ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2], ...REFRAIN, ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]];
-const ACCORDS = { C: [48, 43], F: [41, 48], G: [43, 50] };
-const EVTS = (() => { const e = []; let b = 0; for (const [n, d] of MELODIE) { e.push([b, 1, NOTE[n], d]); b += d; }
-  [...'CCCCFCGGCCCCFCGC'].forEach((c, k) => { e.push([k * 4, 0, ACCORDS[c][0], 2]); e.push([k * 4 + 2, 0, ACCORDS[c][1], 2]); });
-  return e.sort((x, y) => x[0] - y[0]); })();
-const TEMPS = 60 / 124, BOUCLE = 64;
-const freq = m => 440 * Math.pow(2, (m - 69) / 12);
-let mx = null, mus = null;
-const mixage = () => { const g = ac.createGain(); g.gain.value = sonOn ? .85 : 0; const d = ac.createDelay(); d.delayTime.value = .27; const fb = ac.createGain(); fb.gain.value = .22; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600;
-  g.connect(ac.destination); g.connect(d); d.connect(f); f.connect(fb); fb.connect(d); f.connect(ac.destination); return g; };
-const clochette = (m, t, d) => { const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
-  o.frequency.value = freq(m); o2.frequency.value = freq(m) * 4.03;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .006); g.gain.exponentialRampToValueAtTime(.0006, t + Math.max(1, d * 1.5));
-  g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.03, t + .004); g2.gain.exponentialRampToValueAtTime(.0004, t + .28);
-  o.connect(g).connect(mx); o2.connect(g2).connect(mx); o.start(t); o2.start(t); o.stop(t + Math.max(1, d * 1.5) + .05); o2.stop(t + .32); };
-const grave = (m, t) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = freq(m);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.075, t + .02); g.gain.exponentialRampToValueAtTime(.0008, t + TEMPS * 1.9);
-  o.connect(g).connect(mx); o.start(t); o.stop(t + TEMPS * 2); };
-const lancerMusique = () => { audio(); if (!ac) return false; mx = mixage(); mus = { L: ac.currentTime + .12, i: 0 };
-  mus.id = setInterval(() => { for (;;) { const e = EVTS[mus.i], t = mus.L + e[0] * TEMPS; if (t > ac.currentTime + .4) break;
-    if (e[1]) clochette(e[2], t, e[3] * TEMPS); else grave(e[2], t);
-    if (++mus.i >= EVTS.length) { mus.i = 0; mus.L += BOUCLE * TEMPS; } } }, 90); return true; };
-const couperMusique = () => { if (!mus) return; clearInterval(mus.id); mus = null; const g = mx; g.gain.setTargetAtTime(0, ac.currentTime, .08); setTimeout(() => g.disconnect(), 600); mx = null; };
-$('musique').addEventListener('click', () => { const on = !mus && lancerMusique(); if (!on) couperMusique();
-  $('musique').setAttribute('aria-pressed', on); $('musique-txt').textContent = on ? 'Pause' : 'Musique'; });
-document.addEventListener('visibilitychange', () => { if (document.hidden && mus) $('musique').click(); });
+$('son').addEventListener('click', () => { sonOn = !sonOn; $('son').textContent = sonOn ? 'Son activé' : 'Son coupé'; $('son').setAttribute('aria-pressed', sonOn); });
+/* ---------- Background music: « Deck the Halls » (traditional, public domain), pre-rendered latin-pop arrangement.
+   An <audio> element (not Web Audio) so iPhones play it even with the ring/silent switch on silent.
+   Browsers forbid sound before a gesture: try at load, then start on the visitor's first touch, click or key. ---------- */
+const air = $('air'); let voulu = true;
+const majMusique = () => { const on = !air.paused; $('musique').setAttribute('aria-pressed', on); $('musique-txt').textContent = on ? 'Pause' : 'Musique'; };
+const jouer = () => { const p = air.play(); if (p) p.then(majMusique, majMusique); };
+air.volume = .8; air.addEventListener('play', majMusique); air.addEventListener('pause', majMusique);
+jouer();
+const premierGeste = e => { if (e.target.closest && e.target.closest('#musique')) return; if (voulu && air.paused && !$('jeu').classList.contains('actif')) jouer(); };
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, premierGeste, { capture: true, passive: true }));
+$('musique').addEventListener('click', () => { if (air.paused) { voulu = true; jouer(); } else { voulu = false; air.pause(); } });
+new MutationObserver(() => { if ($('jeu').classList.contains('actif')) air.pause(); else if (voulu) jouer(); }).observe($('jeu'), { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('visibilitychange', () => { if (document.hidden) air.pause(); else if (voulu && !$('jeu').classList.contains('actif')) jouer(); });
 
 }
 </script>
