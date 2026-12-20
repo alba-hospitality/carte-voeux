@@ -202,6 +202,16 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
 #xtra[disabled]{opacity:.28;cursor:default}
 #xtra i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0A100D;color:var(--champ);font:italic 500 20px/1 var(--serif)}
 #xtra em{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:rgba(10,16,13,.1);font-size:12px}
+.musique{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:8;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;background:rgba(14,22,18,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(230,211,168,.45);color:var(--champ);font:500 14px/1 var(--sans);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);cursor:pointer}
+.musique::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(230,211,168,.6);animation:invite 2.4s ease-out infinite;pointer-events:none}
+.musique[aria-pressed="true"]::after{display:none}
+@keyframes invite{from{transform:scale(1);opacity:.9}to{transform:scale(1.35,1.6);opacity:0}}
+.musique .eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:14px}
+.musique .eq i{width:3px;height:5px;border-radius:2px;background:var(--champ)}
+.musique[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.musique[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.3s}.musique[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:14px}}
+body:has(#jeu.actif) .musique{display:none}
 #son{min-width:44px;min-height:44px;font-size:13px;font-weight:500;color:var(--t3)}
 .bandeau{position:fixed;left:50%;top:42%;z-index:7;transform:translate(-50%,-50%);pointer-events:none;text-align:center;opacity:0;white-space:nowrap;font:500 clamp(54px,13vw,110px)/1 var(--serif);color:var(--ivoire);text-shadow:0 10px 40px rgba(0,0,0,.6)}
 .bandeau em{font-style:italic;color:var(--champ)}
@@ -238,8 +248,8 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
 .perle h1{font-size:clamp(42px,8vw,64px);margin:22px 0 22px;color:#121212}
 .perle h1 .acc{color:var(--laiton)}
 .perle .salut{font:italic 500 clamp(23px,4.6vw,27px)/1.3 var(--serif);color:#121212;margin:0 0 18px}
-.perle p.corps{margin:0 0 16px;font:500 clamp(17.5px,3.9vw,21px)/1.6 var(--serif);color:rgba(18,18,18,.84);text-align:left;text-wrap:pretty;hyphens:none;-webkit-hyphens:none}
-@media (min-width:600px){.perle p.corps{text-align:justify}}
+.perle p.corps{margin:0 0 16px;font:500 clamp(17.5px,3.9vw,21px)/1.6 var(--serif);color:rgba(18,18,18,.84);text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none;word-spacing:-.02em}
+@media (max-width:420px){.perle p.corps{font-size:17px;line-height:1.62}}
 @media (max-width:480px){.perle{padding-left:22px;padding-right:22px}}
 .perle p.corps.ouvre::first-letter{float:left;font:500 3.35em/.8 var(--serif);color:var(--laiton);margin:.06em .1em 0 -.02em}
 .perle .sceau{margin:34px 0 0 auto;width:max-content;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -270,6 +280,7 @@ background:conic-gradient(var(--champ) calc(var(--p,1)*360deg),rgba(230,211,168,
 </svg>
 <canvas id="vague" aria-hidden="true"></canvas>
 <canvas id="neige" aria-hidden="true"></canvas>
+<button class="musique" id="musique" aria-pressed="false" aria-label="Musique de Noël"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="musique-txt">Musique</b></button>
 <div class="bandeau" id="bandeau" aria-live="assertive"></div>
 
 <!-- Étape 1 : la carte -->
@@ -671,7 +682,37 @@ $('vers-jeu').addEventListener('click', () => { audio(); montrer('accueil'); });
 const versLettre = () => { montrer('carte'); pluie(); };
 $('vers-lettre-1').addEventListener('click', versLettre);
 $('vers-lettre-2').addEventListener('click', versLettre);
-$('son').addEventListener('click', () => { sonOn = !sonOn; $('son').textContent = sonOn ? 'Son activé' : 'Son coupé'; $('son').setAttribute('aria-pressed', sonOn); });
+$('son').addEventListener('click', () => { sonOn = !sonOn; $('son').textContent = sonOn ? 'Son activé' : 'Son coupé'; $('son').setAttribute('aria-pressed', sonOn); if (mx) mx.gain.setTargetAtTime(sonOn ? .85 : 0, ac.currentTime, .05); });
+/* ---------- Music box: « Vive le vent » (Jingle Bells, J. Pierpont, 1857, public domain), synthesised live ---------- */
+const NOTE = { C5: 72, D5: 74, E5: 76, F5: 77, G5: 79 };
+const REFRAIN = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', .5], ['E5', 4], ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5]];
+const MELODIE = [...REFRAIN, ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2], ...REFRAIN, ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]];
+const ACCORDS = { C: [48, 43], F: [41, 48], G: [43, 50] };
+const EVTS = (() => { const e = []; let b = 0; for (const [n, d] of MELODIE) { e.push([b, 1, NOTE[n], d]); b += d; }
+  [...'CCCCFCGGCCCCFCGC'].forEach((c, k) => { e.push([k * 4, 0, ACCORDS[c][0], 2]); e.push([k * 4 + 2, 0, ACCORDS[c][1], 2]); });
+  return e.sort((x, y) => x[0] - y[0]); })();
+const TEMPS = 60 / 124, BOUCLE = 64;
+const freq = m => 440 * Math.pow(2, (m - 69) / 12);
+let mx = null, mus = null;
+const mixage = () => { const g = ac.createGain(); g.gain.value = sonOn ? .85 : 0; const d = ac.createDelay(); d.delayTime.value = .27; const fb = ac.createGain(); fb.gain.value = .22; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600;
+  g.connect(ac.destination); g.connect(d); d.connect(f); f.connect(fb); fb.connect(d); f.connect(ac.destination); return g; };
+const clochette = (m, t, d) => { const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+  o.frequency.value = freq(m); o2.frequency.value = freq(m) * 4.03;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .006); g.gain.exponentialRampToValueAtTime(.0006, t + Math.max(1, d * 1.5));
+  g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.03, t + .004); g2.gain.exponentialRampToValueAtTime(.0004, t + .28);
+  o.connect(g).connect(mx); o2.connect(g2).connect(mx); o.start(t); o2.start(t); o.stop(t + Math.max(1, d * 1.5) + .05); o2.stop(t + .32); };
+const grave = (m, t) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = freq(m);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.075, t + .02); g.gain.exponentialRampToValueAtTime(.0008, t + TEMPS * 1.9);
+  o.connect(g).connect(mx); o.start(t); o.stop(t + TEMPS * 2); };
+const lancerMusique = () => { audio(); if (!ac) return false; mx = mixage(); mus = { L: ac.currentTime + .12, i: 0 };
+  mus.id = setInterval(() => { for (;;) { const e = EVTS[mus.i], t = mus.L + e[0] * TEMPS; if (t > ac.currentTime + .4) break;
+    if (e[1]) clochette(e[2], t, e[3] * TEMPS); else grave(e[2], t);
+    if (++mus.i >= EVTS.length) { mus.i = 0; mus.L += BOUCLE * TEMPS; } } }, 90); return true; };
+const couperMusique = () => { if (!mus) return; clearInterval(mus.id); mus = null; const g = mx; g.gain.setTargetAtTime(0, ac.currentTime, .08); setTimeout(() => g.disconnect(), 600); mx = null; };
+$('musique').addEventListener('click', () => { const on = !mus && lancerMusique(); if (!on) couperMusique();
+  $('musique').setAttribute('aria-pressed', on); $('musique-txt').textContent = on ? 'Pause' : 'Musique'; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && mus) $('musique').click(); });
+
 }
 </script>
 </body>
