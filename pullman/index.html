@@ -281,7 +281,7 @@ body:has(#jeu.actif) .musique{display:none}
 <canvas id="vague" aria-hidden="true"></canvas>
 <canvas id="neige" aria-hidden="true"></canvas>
 <button class="musique" id="musique" aria-pressed="false" aria-label="Musique de Noël"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="musique-txt">Musique</b></button>
-<audio id="air" src="../noel.wav" loop preload="auto"></audio>
+<audio id="air" src="../noel.wav?v=2" loop preload="auto"></audio>
 <div class="bandeau" id="bandeau" aria-live="assertive"></div>
 
 <!-- Étape 1 : la carte -->
@@ -684,7 +684,7 @@ const versLettre = () => { montrer('carte'); pluie(); };
 $('vers-lettre-1').addEventListener('click', versLettre);
 $('vers-lettre-2').addEventListener('click', versLettre);
 $('son').addEventListener('click', () => { sonOn = !sonOn; $('son').textContent = sonOn ? 'Son activé' : 'Son coupé'; $('son').setAttribute('aria-pressed', sonOn); });
-/* ---------- Background music: « Deck the Halls » (traditional, public domain), pre-rendered latin-pop arrangement.
+/* ---------- Background music: « Vive le vent » (Jingle Bells, public domain), pre-rendered nu-disco arrangement.
    An <audio> element (not Web Audio) so iPhones play it even with the ring/silent switch on silent.
    Browsers forbid sound before a gesture: try at load, then start on the visitor's first touch, click or key. ---------- */
 const air = $('air'); let voulu = true;
